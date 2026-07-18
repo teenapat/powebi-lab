@@ -64,6 +64,47 @@ npm run dev
 
 Open the frontend URL from Vite (usually `http://localhost:5173`).
 
+## 5) Deploy on Vercel (step-by-step)
+
+Deploy as 2 Vercel projects from the same repository:
+- Project A: Backend (`root directory = backend`)
+- Project B: Frontend (`root directory = frontend`)
+
+### 5.1 Prepare repository
+
+1. Push this project to GitHub/GitLab/Bitbucket.
+2. Ensure backend has `backend/vercel.json` and `module.exports = app` in `backend/server.js` (already included in this sample).
+
+### 5.2 Deploy backend project
+
+1. In Vercel dashboard, click **Add New Project** and import your repo.
+2. Set **Root Directory** to `backend`.
+3. Add Environment Variables:
+   - `PBI_TENANT_ID`
+   - `PBI_CLIENT_ID`
+   - `PBI_CLIENT_SECRET`
+   - `PBI_WORKSPACE_ID`
+   - `PBI_REPORT_ID`
+   - `PBI_DATASET_ID`
+4. Click Deploy.
+5. Verify endpoints:
+   - `/api/health`
+   - `/api/powerbi/embed-info`
+
+### 5.3 Deploy frontend project
+
+1. Create another Vercel project from the same repo.
+2. Set **Root Directory** to `frontend`.
+3. Add Environment Variable:
+   - `VITE_API_BASE_URL=https://<your-backend-project>.vercel.app`
+4. Deploy.
+
+### 5.4 Final check
+
+1. Open frontend URL from Vercel.
+2. Confirm report renders without `403` in browser devtools network tab.
+3. If needed, re-check tenant settings and workspace permission for service principal.
+
 ## API used by frontend
 
 - `GET /api/powerbi/embed-info`
